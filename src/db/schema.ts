@@ -1,8 +1,14 @@
-import { int, sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import {
+  mysqlTable,
+  text,
+  varchar,
+  int,
+  timestamp,
+} from "drizzle-orm/mysql-core";
 
-export const notesTable = sqliteTable("notes_table", {
-  id: int().primaryKey({ autoIncrement: true }),
-  title: text().notNull(),
+export const notesTable = mysqlTable("notes_table", {
+  id: int().primaryKey().autoincrement().notNull(),
+  title: varchar({ length: 255 }).notNull(),
   content: text().notNull(),
-  createdAt: integer({ mode: "timestamp" }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
